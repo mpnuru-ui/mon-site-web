@@ -1,0 +1,201 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+@font-face {
+    font-family: "batman"; /* Le nom que vous choisissez pour votre site */
+    src: url("./POLICES/baby_eskimo_kisses/Baby_Eskimo_Kisses.ttf") format("truetype"); /* Chemin exact du fichier */
+    font-weight: normal;
+    font-style: normal;
+}
+
+    
+
+header nav{
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-content: space-between;
+    background: gold;
+    font-size:12px ;
+    box-shadow: 1px 1px 10px black;
+
+  
+    
+    
+}
+nav ul{
+    display: flex;
+    justify-content: space-between;
+    gap: 3rem;
+    margin-left:12px;
+
+  
+
+}
+
+ul li{
+    list-style: None;
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 5px black;
+    font-family: "Alef"
+}
+
+button{
+    margin-right: 10%;
+    padding:clamp(8px, 2%, 10px);
+    
+    font-weight: bold;
+    border-radius: 12px;
+    border: none;
+    background: goldenrod;
+    color: whitesmoke;
+    box-shadow: 1px 1px 6px black;
+}
+
+.container{
+    
+    display: flex;
+    justify-content: center;
+    gap: 0.2em;
+    flex-wrap: wrap;
+    height: 500px;
+    width: 100vw;
+    padding: 0.4em; 
+
+}
+
+
+
+p{
+    position: absolute;
+    top: 25%;
+    text-wrap: balance;
+    
+    color: whitesmoke;
+    font-size: clamp(15px, 3vw,20px);
+    text-align: left;
+    max-width: 400px;
+    margin-left: 10px;
+    z-index: 2;
+    
+    
+
+
+}    
+
+.container-formulaire{
+    background: green;
+    
+}
+
+.boite-crepe{
+    position: absolute;
+}
+
+.boite-crepe button{
+    position: absolute;
+
+}
+.image{
+    color: white;
+  
+    background: url("images/chad-montano-MqT0asuoIcU-unsplash.jpg") center/cover;
+    height:100vh;
+    
+    
+    object-fit: cover;
+    
+}
+.flou{
+    background: rgba(0, 0, 0, 0.527);
+    position: absolute;
+    height: 100vh;
+    width: 100%;
+    /* transform: translateY(100px); */
+}
+
+h1{
+    position: absolute;
+    
+    font-family:"batman";
+    text-align: center;
+    left: 50px;
+    
+     
+    color: white;
+    z-index: 2;
+    font-size: clamp(30px, 8vw, 50px);
+
+}
+
+.boll{
+    position: absolute;
+    border-radius: 50%;
+}
+
+/* Style de base pour superposer les éléments */
+.animation-container {
+  position: relative;
+  height: 100px;
+}
+
+
+/* --- L'ASTUCE AOS --- */
+/* Dès que AOS ajoute la classe "aos-animate", on lance notre disparition */
+.exit-effect.aos-animate {
+  /* L'animation attend 1.5s (le temps de lire), dure 0.5s, et reste invisible (forwards) */
+  /* animation: fadeOutEffect 1s ease-in-out 3s forwards; */
+}
+
+@keyframes fadeOutEffect {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px); /* Légère remontée pendant la disparition */
+  }
+}
+
+.texte-gras{
+    font-weight: bold;
+    color: gold;
+}
+
+.hero img{
+    position: absolute;
+    
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+    width: clamp(100px, 30vw, 200px);
+
+}
+.img1{
+    left: 150px;
+    z-index: 2;
+    top: 350px;
+
+
+}
+
+.img2{
+    left: 250px;
+    z-index: 1;
+    top: 350px;
+
+    
+}
+
+.img3{
+    left:50px;
+    z-index: 3;
+    top: 350px;
+
+    
+}

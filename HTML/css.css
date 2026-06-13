@@ -1,0 +1,123 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: #111; /* Ajout d'un fond sombre par défaut */
+}
+
+/* barre de navigation */
+nav{
+    background: black;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo h2{
+    color: white;
+    position: relative;
+    bottom: 40px;
+    left: 60px;
+    background: linear-gradient(35deg,rgb(250, 134, 153), purple, rgb(162, 0, 255));
+    background-clip: text;
+    -webkit-background-clip: text; /* Ajout pour la compatibilité des navigateurs */
+    color: transparent;
+}
+
+nav button{
+    margin-right: 20px;
+    padding: 1rem;
+    border-radius: 10px;
+    border: None;
+    font-weight: bold;
+    color: white; 
+    box-shadow: 1px 1px 5px white;
+    background: #000;
+}
+
+.acceuil{
+    background: linear-gradient(60deg,rgb(72, 23, 187),rgb(114, 38, 124),rgb(156, 35, 255));
+    min-height: 100vh;
+    padding-bottom: 100px; /* Ajout d'un espace en bas de page pour le scroll */
+}
+
+.bienvenue{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    border: 1px solid rgba(161, 160, 160, 0.726);
+    padding: 2rem 0;
+    margin-right: 1rem;
+    margin-left: 1rem;
+    border-radius: 10px;
+    background: #800e9c5b;
+    /* CORRECTION 1 : Remplacement de height: 100vh par min-height pour laisser respirer la page */
+    min-height: 50vh; 
+}
+
+h3{
+    color: white;
+    font-size: 2rem;
+    margin-left: 10px;
+    margin-bottom: 0.5rem;
+    padding: 20px;
+}
+
+/* CORRECTION 2 : Séparation de .bienvenue p et .album pour éviter les conflits de taille */
+.bienvenue p {
+    color: white;
+    
+    border: 1px solid rgba(161, 160, 160, 0.726);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-left: 20px;
+    font-size: 15px;
+    background: #620b8b96;
+}
+
+.logo-gestion{
+    background-color: white;
+    border-radius: 10px;
+    padding: 10px;
+    position: relative;
+    top: 15px;
+    margin-left: 10px;
+    box-shadow: 1px 1px 5px black;
+}
+
+ul{
+    display: flex;
+    gap: 50px;
+}
+
+ul li{
+    color: white;
+    list-style: None;
+    font-weight: bold;
+}
+
+/* CORRECTION 3 : Refonte complète du bloc .album pour permettre le défilement */
+.album {
+    color: white;
+    border: 1px solid rgba(161, 160, 160, 0.726);
+    border-radius: 10px;
+    background: #800e9c5b;
+    padding: 2rem;
+    margin: 50px auto; /* Centre le bloc automatiquement */
+    max-width: 800px;  /* Empêche le bloc d'être trop large */
+}
+
+/* Stylisation du texte interne à l'album */
+.album p{
+    width: 100%; /* S'adapte proprement à la taille de son parent */
+    padding: 1rem 0;
+    color: #eee;
+}
+
+.vide{
+    height: 100vh;
+}

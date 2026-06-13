@@ -1,0 +1,110 @@
+
+
+body{
+    background: url(./images/group.jpeg) center/cover;
+    min-height: 100vh;
+}
+
+h1{
+    text-align: center;
+}
+
+main{
+    min-height: 500px;
+    background: rgba(235, 230, 230, 0.753);
+    width: 90%;
+    margin:0 auto;
+    border: 2px solid rgba(101, 101, 238, 0.726);
+    border-radius: 20px;
+    box-shadow: 0 0 0 black;
+    padding: 15px;
+}
+
+
+h2{
+    margin: 0;
+}
+
+main .flexbox, .grid-contener, .absolute{
+    border: 2px solid rgb(80, 192, 236);
+    border-radius: 15px;
+    padding: 10px;
+    margin-top: 20px;
+    background: rgba(209, 226, 233, 0.781);
+}
+
+.flexbox ul{
+    padding: 0;
+    display: flex;
+    justify-content: space-evenly;
+    
+}
+
+.flexbox li{
+    list-style: none;
+    height: 160px;
+    background: turquoise;
+    margin: 10px;
+    width: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: bold;
+
+}
+.grid{
+    display: grid;
+    grid-template-columns: 30% 70%;
+}
+
+.grid img{
+    height: 10rem;
+    width: 90%;
+    margin: auto;
+    border-radius: 200px;
+}
+
+form{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-areas: 
+    "i1 i2"
+    "ta ta"
+    "vi bt";
+}
+
+textarea{
+    grid-area: ta;
+    resize: none;
+}
+
+#bouton{
+    grid-area: bt;
+    cursor: pointer;
+    background: cyan;
+}
+
+input, textarea{
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+    outline: none;
+    border: none;
+   
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

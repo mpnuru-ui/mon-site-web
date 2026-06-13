@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Moderne avec Progress Bars + Compteur</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* CANVAS PARTICLES */
+    #particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      background: linear-gradient(270deg, #1e1e2e, #2b2b3c, #4a90e2);
+      background-size: 600% 600%;
+      animation: gradientBG 15s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* NAVBAR */
+    nav {
+      background: rgba(0,0,0,0.4);
+      padding: 15px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+    nav h1 { font-size: 22px; font-weight: bold; color: #4a90e2; }
+    nav ul { list-style: none; display: flex; gap: 20px; }
+    nav ul li a {
+      color: #fff; text-decoration: none; font-size: 16px; transition: 0.3s;
+    }
+    nav ul li a:hover { color: #4a90e2; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      z-index: 5;
+    }
+    .hero h2 { font-size: 40px; margin-bottom: 20px; }
+    .hero p {
+      font-size: 18px; max-width: 600px;
+      margin-bottom: 40px; color: #eee;
+    }
+
+    /* SKILLS */
+    .skills {
+      padding: 50px 20px;
+      max-width: 800px;
+      margin: auto;
+      z-index: 5;
+    }
+    .skills h3 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .progress-bar { margin-bottom: 35px; }
+    .progress-title {
+      margin-bottom: 8px;
+      font-size: 18px;
+      color: #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .percent {
+      font-weight: bold;
+      color: #4a90e2;
+      font-size: 16px;
+    }
+
+    .progress-container {
+      background: rgba(255,255,255,0.1);
+      border-radius: 30px;
+      overflow: hidden;
+      height: 20px;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .progress {
+      height: 100%;
+      width: 0;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #4a90e2, #50e3c2);
+      box-shadow: 0 0 10px rgba(74,144,226,0.7);
+      transition: width 2.5s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>MonSite</h1>
+    <ul>
+      <li><a href="#">Accueil</a></li>
+      <li><a href="#">Compétences</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Bienvenue ✨</h2>
+    <p>Les barres de progression se remplissent automatiquement avec un compteur animé 🎯.</p>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills">
+    <h3>Mes compétences</h3>
+
+    <div class="progress-bar">
+      <div class="progress-title">
+        HTML / CSS <span class="percent">0%</span>
+      </div>
+      <div class="progress-container">
+        <div class="progress" data-width="90"></div>
+      </div>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-title">
+        JavaScript <span class="percent">0%</span>
+      </div>
+      <div class="progress-container">
+        <div class="progress" data-width="75"></div>
+      </div>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-title">
+        Python <span class="percent">0%</span>
+      </div>
+      <div class="progress-container">
+        <div class="progress" data-width="85"></div>
+      </div>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-title">
+        Django / Flask <span class="percent">0%</span>
+      </div>
+      <div class="progress-container">
+        <div class="progress" data-width="70"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* --- PARTICULES --- */
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    let particlesArray = [];
+    const numberOfParticles = 80;
+
+    class Particle {
+      constructor(x, y, size, speedX, speedY) {
+        this.x = x; this.y = y; this.size = size;
+        this.speedX = speedX; this.speedY = speedY;
+      }
+      update() {
+        this.x += this.speedX; this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = "rgba(255,255,255,0.8)";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    function initParticles() {
+      particlesArray = [];
+      for (let i = 0; i < numberOfParticles; i++) {
+        let size = Math.random() * 3 + 1;
+        let x = Math.random() * canvas.width;
+        let y = Math.random() * canvas.height;
+        let speedX = (Math.random() - 0.5) * 1.5;
+        let speedY = (Math.random() - 0.5) * 1.5;
+        particlesArray.push(new Particle(x, y, size, speedX, speedY));
+      }
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesArray.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateParticles);
+    }
+    initParticles();
+    animateParticles();
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initParticles();
+    });
+
+    /* --- PROGRESS BARS AVEC COMPTEUR --- */
+    const bars = document.querySelectorAll(".progress");
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bar = entry.target;
+          const percentElement = bar.closest(".progress-bar").querySelector(".percent");
+          const target = parseInt(bar.getAttribute("data-width"));
+          let current = 0;
+
+          // Animation numérique + largeur
+          const interval = setInterval(() => {
+            if (current >= target) {
+              clearInterval(interval);
+            } else {
+              current++;
+              bar.style.width = current + "%";
+              percentElement.textContent = current + "%";
+            }
+          }, 20); // vitesse (ms par incrément)
+
+          observer.unobserve(bar);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    bars.forEach(bar => observer.observe(bar));
+  </script>
+</body>
+</html>
